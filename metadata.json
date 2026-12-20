@@ -1,0 +1,6 @@
+{
+  "name": "WinShell 11 Pro",
+  "description": "Windows 11 Pro virtualization control center for Ubuntu 24.04 LTS with live compatibility checks, Application Center, shared resource manager, and downloadable native Python/PySide6/KVM/libvirt source bundle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
