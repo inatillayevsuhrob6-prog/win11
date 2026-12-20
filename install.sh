@@ -24,7 +24,6 @@ fi
 TARGET_HOME="${TARGET_HOME:-$HOME}"
 
 PACKAGES=(
-  qemu-kvm
   qemu-system-x86
   qemu-utils
   libvirt-daemon-system
@@ -68,11 +67,14 @@ fi
 if [ -e /dev/kvm ]; then
   echo "  [OK] /dev/kvm device is present."
 else
-  echo "  [NOTE] /dev/kvm is not yet active (may appear after installing qemu-kvm)."
+  echo "  [NOTE] /dev/kvm is not yet active (may appear after installing qemu-system-x86)."
 fi
 
 MISSING=()
 for pkg in "${PACKAGES[@]}"; do
+  if [ "${pkg}" = "qemu-system-x86" ] && dpkg-query -W -f='${Status}' "qemu-system-x86-hwe" 2>/dev/null | grep -q "install ok installed"; then
+    continue
+  fi
   if ! dpkg-query -W -f='${Status}' "${pkg}" 2>/dev/null | grep -q "install ok installed"; then
     MISSING+=("${pkg}")
   fi

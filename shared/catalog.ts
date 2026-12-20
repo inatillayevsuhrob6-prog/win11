@@ -8,7 +8,6 @@ import type {
 } from './types.ts';
 
 export const REQUIRED_UBUNTU_APT_PACKAGES = [
-  'qemu-kvm',
   'qemu-system-x86',
   'qemu-utils',
   'libvirt-daemon-system',
@@ -572,7 +571,7 @@ export const OFFICIAL_STORE_URL = 'https://apps.microsoft.com/';
 
 export const UBUNTU_INSTALL_COMMAND = [
   'sudo apt update',
-  'sudo apt install -y qemu-kvm qemu-system-x86 libvirt-daemon-system libvirt-clients virtinst virt-viewer ovmf swtpm swtpm-tools qemu-system-modules-spice spice-client-gtk freerdp3-x11 python3-libvirt python3-venv python3-pip',
+  'sudo apt install -y qemu-system-x86 qemu-utils libvirt-daemon-system libvirt-clients virtinst virt-viewer ovmf swtpm swtpm-tools qemu-system-modules-spice spice-client-gtk freerdp3-x11 libxcb-cursor0 python3-libvirt python3-venv python3-pip',
 ].join(' && ');
 
 export const UBUNTU_GROUP_COMMAND =

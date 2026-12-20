@@ -25,7 +25,6 @@ fi
 TARGET_HOME="\${TARGET_HOME:-$HOME}"
 
 PACKAGES=(
-  qemu-kvm
   qemu-system-x86
   qemu-utils
   libvirt-daemon-system
@@ -60,6 +59,9 @@ fi
 
 MISSING=()
 for pkg in "\${PACKAGES[@]}"; do
+  if [ "\${pkg}" = "qemu-system-x86" ] && dpkg-query -W -f='\${Status}' "qemu-system-x86-hwe" 2>/dev/null | grep -q "install ok installed"; then
+    continue
+  fi
   if ! dpkg-query -W -f='\${Status}' "\${pkg}" 2>/dev/null | grep -q "install ok installed"; then
     MISSING+=("\${pkg}")
   fi
@@ -213,17 +215,19 @@ set -euo pipefail
 echo "Installing WinShell 11 Pro system dependencies for Ubuntu 26.04 / 24.04 LTS..."
 sudo apt update
 sudo apt install -y \\
-  qemu-kvm \\
   qemu-system-x86 \\
+  qemu-utils \\
   libvirt-daemon-system \\
   libvirt-clients \\
   virtinst \\
+  virt-viewer \\
   ovmf \\
   swtpm \\
   swtpm-tools \\
   qemu-system-modules-spice \\
   spice-client-gtk \\
   freerdp3-x11 \\
+  libxcb-cursor0 \\
   python3-libvirt \\
   python3-venv \\
   python3-pip
@@ -258,7 +262,7 @@ Section: utils
 Priority: optional
 Architecture: amd64
 Maintainer: WinShell Project <noreply@example.invalid>
-Depends: python3, python3-libvirt, python3-venv, qemu-kvm, qemu-system-x86, libvirt-daemon-system, libvirt-clients, virtinst, ovmf, swtpm, swtpm-tools, qemu-system-modules-spice, spice-client-gtk, freerdp3-x11
+Depends: python3, python3-libvirt, python3-venv, qemu-system-x86, qemu-utils, libvirt-daemon-system, libvirt-clients, virtinst, virt-viewer, ovmf, swtpm, swtpm-tools, qemu-system-modules-spice, spice-client-gtk, freerdp3-x11, libxcb-cursor0
 Description: Genuine Windows 11 Pro KVM/libvirt integration platform for Ubuntu 26.04 and 24.04 LTS.
 `,
 

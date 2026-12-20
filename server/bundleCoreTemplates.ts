@@ -34,7 +34,6 @@ from typing import List
 
 
 REQUIRED_APT_PACKAGES = [
-    "qemu-kvm",
     "qemu-system-x86",
     "qemu-utils",
     "libvirt-daemon-system",
